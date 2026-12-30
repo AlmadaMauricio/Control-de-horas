@@ -54,8 +54,6 @@ function leerFormulario() {
 function calcular() {
   const conExtras = $('hizo-extras').checked, pagado = leerImporte('pagado') > 0;
   $('bloque-extras').hidden = !conExtras;
-  $('campo-valor').hidden = pagado && !conExtras; // sin extras se deduce solo
-  $('valor-ayuda').textContent = pagado ? 'si no lo sabés, dejalo vacío' : '';
   $('campo-recargo').hidden = !conExtras || deduce();
 
   const dia = leerFormulario();
@@ -87,7 +85,13 @@ function resultado(dia) {
   const filas = [[`Horas normales: ${duracion(minutosNormales(dia))}`, pesos(d.normales)]];
   if (dia.extra) filas.push([`Horas extras: ${duracion(dia.extra)}` + (esPagado(dia) ? '' : ` al ${d.porcentaje}%`), pesos(d.extras)]);
   if (!esPagado(dia)) return [[...filas, ['Sueldo del día', pesos(d.total), 'fuerte']], nota];
-  if (!dia.extra) return [[...filas, ['Cada hora normal', pesos(d.valor), 'fuerte']], nota];
+  if (!dia.extra) {
+    // Si además puso el valor de la hora, compara lo que correspondía con lo que le pagaron.
+    const valor = leerImporte('valor');
+    const dif = valor ? redondear(dia.pagado - minutosNormales(dia) / 60 * valor) : 0;
+    if (dif) nota = `Con la hora a ${pesos(valor)} correspondían ${pesos(redondear(dia.pagado - dif))}: te pagaron ${pesos(Math.abs(dif))} ${dif < 0 ? 'menos' : 'más'}.`;
+    return [[...filas, ['Cada hora normal', pesos(d.valor), 'fuerte']], nota];
+  }
   if (d.extras <= 0) return [[filas[0], ['Me pagaron', pesos(d.total), 'fuerte']], `Con ese valor de la hora, las extras no quedan pagadas${d.extras < 0 ? ` y faltan ${pesos(-d.extras)} de las normales` : ''}. Revisá los importes.`];
   filas.push(['Cada hora normal', pesos(d.valor)], ['Cada hora extra', pesos(d.valorExtra)]);
   filas.push(['Pago de las extras', d.porcentaje < 0 ? `${porciento(-d.porcentaje)} menos` : `${porciento(d.porcentaje)} más`, 'fuerte']);

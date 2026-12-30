@@ -47,6 +47,7 @@ function validarDia(dia) {
   if (!minuto(dia.egreso)) return 'Falta la hora de egreso.';
   if (dia.ingreso === dia.egreso) return 'El ingreso y el egreso son iguales.';
   if (minutosNormales(dia) > LIMITES.normalMax) return 'Son más de 14 horas seguidas. Revisá el ingreso y el egreso.';
+  if (!esPagado(dia) && !dia.valor) return 'Falta el valor de la hora, o cuánto te pagaron.';
   if (!Number.isInteger(dia.extra) || dia.extra < 0) return 'Falta cuánto tiempo extra hiciste.';
   if (dia.extra > LIMITES.extraMax) return 'Las extras no pueden superar las 12 horas.';
   const deducePorcentaje = esPagado(dia) && tiene(dia, 'valor');

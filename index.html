@@ -32,6 +32,12 @@
       </div>
 
       <div class="tarjeta">
+        <label class="importe" for="valor"><span>Valor de la hora normal <small>si no lo sabés, dejalo vacío y poné abajo cuánto te pagaron</small></span>
+          <span class="caja"><i>$</i><input id="valor" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0"></span>
+        </label>
+      </div>
+
+      <div class="tarjeta">
         <label class="interruptor">
           <span>Hice horas extras</span>
           <input type="checkbox" id="hizo-extras">
@@ -50,9 +56,6 @@
       <div class="tarjeta">
         <label class="importe" for="pagado"><span>Cuánto me pagaron ese día <small>opcional: si no lo ponés, se calcula el sueldo</small></span>
           <span class="caja"><i>$</i><input id="pagado" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0"></span>
-        </label>
-        <label class="importe" for="valor" id="campo-valor"><span>Valor de la hora normal <small id="valor-ayuda"></small></span>
-          <span class="caja"><i>$</i><input id="valor" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0"></span>
         </label>
         <fieldset id="campo-recargo">
           <legend>¿Cómo se pagan las extras?</legend>
