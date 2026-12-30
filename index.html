@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f5c57">
+  <title>Calculadora de horas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Calculadora de horas</h1>
+    <form id="formulario" novalidate>
+      <div class="tarjeta">
+        <fieldset>
+          <legend>Ingreso</legend>
+          <div class="hora">
+            <select id="ingreso-h" aria-label="Hora de ingreso"></select><b>:</b>
+            <select id="ingreso-m" aria-label="Minutos de ingreso"></select>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Egreso <small>sin contar las extras</small></legend>
+          <div class="hora">
+            <select id="egreso-h" aria-label="Hora de egreso"></select><b>:</b>
+            <select id="egreso-m" aria-label="Minutos de egreso"></select>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="tarjeta">
+        <label class="interruptor">
+          <span>Hice horas extras</span>
+          <input type="checkbox" id="hizo-extras">
+        </label>
+        <div id="bloque-extras" hidden>
+          <fieldset>
+            <legend>¿Cuánto tiempo?</legend>
+            <div class="hora">
+              <select id="extra-h" aria-label="Horas extras"></select><span>h</span>
+              <select id="extra-m" aria-label="Minutos extras"></select><span>min</span>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <label class="importe" for="pagado"><span>Cuánto me pagaron ese día <small>opcional: si no lo ponés, se calcula el sueldo</small></span>
+          <span class="caja"><i>$</i><input id="pagado" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0"></span>
+        </label>
+        <label class="importe" for="valor" id="campo-valor"><span>Valor de la hora normal <small id="valor-ayuda"></small></span>
+          <span class="caja"><i>$</i><input id="valor" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0"></span>
+        </label>
+        <fieldset id="campo-recargo">
+          <legend>¿Cómo se pagan las extras?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="recargo" value="50"><span>50% más</span></label>
+            <label><input type="radio" name="recargo" value="100"><span>100% (doble)</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <dl id="cuenta" class="cuenta" aria-live="polite" hidden></dl>
+      <p id="nota" class="nota" role="status"></p>
+      <button class="secundario" type="reset">Limpiar</button>
+    </form>
+  </main>
+
+  <script src="calculos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
