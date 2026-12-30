@@ -33,7 +33,7 @@ for (const id of ['valor', 'pagado']) {
 }
 
 /* ---------- Cálculo ---------- */
-// Si ya puso cuánto le pagaron y el valor de la hora, el porcentaje no se pregunta: se deduce.
+// Con el valor de la hora y lo que le pagaron se deduce el porcentaje de las extras.
 const deduce = () => $('hizo-extras').checked && leerImporte('pagado') > 0 && leerImporte('valor') > 0;
 
 function leerFormulario() {
@@ -44,7 +44,7 @@ function leerFormulario() {
     ingreso: leerHora('ingreso'),
     egreso: leerHora('egreso'),
     extra: conExtras ? tiempo || -1 : 0,
-    recargo: conExtras && !deduce() ? Number(document.querySelector('[name=recargo]:checked')?.value || 0) : 0,
+    recargo: 0,
   };
   if (pagado) dia.pagado = pagado;
   if (!pagado || deduce()) dia.valor = leerImporte('valor');
@@ -52,21 +52,13 @@ function leerFormulario() {
 }
 
 function calcular() {
-  const conExtras = $('hizo-extras').checked, pagado = leerImporte('pagado') > 0;
+  const conExtras = $('hizo-extras').checked;
   $('bloque-extras').hidden = !conExtras;
-  $('campo-recargo').hidden = !conExtras || deduce();
+  $('pagado-ayuda').textContent = conExtras ? 'para saber cuánto más vale la hora extra' : 'opcional: si no lo ponés, se calcula el sueldo';
 
   const dia = leerFormulario();
   let filas = [], nota = validarDia(dia); // si falta algo, dice qué
-  if (!nota) [filas, nota] = resultado(dia);
-  else if (pagado && dia.extra > 0 && !dia.recargo) {
-    // Falta elegir el porcentaje: se muestran las dos posibilidades.
-    const casos = RECARGOS.map((recargo) => ({ ...dia, recargo }));
-    if (casos.every((c) => !validarDia(c))) {
-      filas = casos.map((c) => { const d = desglose(c); return [`Si son al ${c.recargo}%`, `${pesos(d.valor)} normal\n${pesos(d.valorExtra)} extra`]; });
-      nota = 'Elegí cuál corresponde, o poné el valor de la hora para saber el porcentaje.';
-    }
-  }
+  if (!nota) [filas, nota] = dia.extra && !deduce() ? posibles(dia) : resultado(dia);
   $('cuenta').replaceChildren(...filas.map(([t, n, clase]) => {
     const div = document.createElement('div');
     if (clase) div.className = clase;
@@ -78,12 +70,25 @@ function calcular() {
   $('nota').hidden = !nota;
 }
 
+// Con extras y un solo importe no se puede deducir el porcentaje: muestra cómo queda con los habituales.
+function posibles(dia) {
+  const casos = RECARGOS.map((recargo) => desglose({ ...dia, recargo }));
+  if (esPagado(dia)) return [
+    casos.map((d) => [`Si son al ${d.porcentaje}%`, `${pesos(d.valor)} normal\n${pesos(d.valorExtra)} extra`]),
+    'Poné el valor de la hora normal para saber el porcentaje de las extras.',
+  ];
+  return [
+    [[`Horas normales: ${duracion(minutosNormales(dia))}`, pesos(casos[0].normales)], ...casos.map((d) => [`Sueldo con extras al ${d.porcentaje}%`, pesos(d.total)])],
+    'Poné cuánto te pagaron para saber el porcentaje de las extras.',
+  ];
+}
+
 // Devuelve las filas del resultado y una aclaración, si hace falta.
 function resultado(dia) {
   const d = desglose(dia);
   let nota = dia.egreso < dia.ingreso ? 'El egreso es al día siguiente.' : '';
   const filas = [[`Horas normales: ${duracion(minutosNormales(dia))}`, pesos(d.normales)]];
-  if (dia.extra) filas.push([`Horas extras: ${duracion(dia.extra)}` + (esPagado(dia) ? '' : ` al ${d.porcentaje}%`), pesos(d.extras)]);
+  if (dia.extra) filas.push([`Horas extras: ${duracion(dia.extra)}`, pesos(d.extras)]);
   if (!esPagado(dia)) return [[...filas, ['Sueldo del día', pesos(d.total), 'fuerte']], nota];
   if (!dia.extra) {
     // Si además puso el valor de la hora, compara lo que correspondía con lo que le pagaron.
@@ -94,7 +99,7 @@ function resultado(dia) {
   }
   if (d.extras <= 0) return [[filas[0], ['Me pagaron', pesos(d.total), 'fuerte']], `Con ese valor de la hora, las extras no quedan pagadas${d.extras < 0 ? ` y faltan ${pesos(-d.extras)} de las normales` : ''}. Revisá los importes.`];
   filas.push(['Cada hora normal', pesos(d.valor)], ['Cada hora extra', pesos(d.valorExtra)]);
-  filas.push(['Pago de las extras', d.porcentaje < 0 ? `${porciento(-d.porcentaje)} menos` : `${porciento(d.porcentaje)} más`, 'fuerte']);
+  filas.push(['La hora extra vale', d.porcentaje < 0 ? `${porciento(-d.porcentaje)} menos` : `${porciento(d.porcentaje)} más`, 'fuerte']);
   if (!RECARGOS.some((r) => Math.abs(r - d.porcentaje) <= 1)) nota = 'No coincide con el 50% ni con el 100%. Revisá el valor de la hora y lo que te pagaron.';
   return [filas, nota];
 }

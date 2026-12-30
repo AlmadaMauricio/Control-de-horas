@@ -7,7 +7,7 @@ const LIMITES = {
   valorMin: 100,
   valorMax: 100000,
 };
-const RECARGOS = [50, 100];
+const RECARGOS = [50, 100]; // los habituales, para mostrar cuánto sería cuando no se puede deducir
 
 // Si el egreso es menor que el ingreso, se entiende que terminó al día siguiente.
 function minutosNormales(dia) {
@@ -51,11 +51,8 @@ function validarDia(dia) {
   if (!Number.isInteger(dia.extra) || dia.extra < 0) return 'Falta cuánto tiempo extra hiciste.';
   if (dia.extra > LIMITES.extraMax) return 'Las extras no pueden superar las 12 horas.';
   const deducePorcentaje = esPagado(dia) && tiene(dia, 'valor');
-  if (dia.extra > 0 && !deducePorcentaje && !RECARGOS.includes(dia.recargo)) return 'Elegí si las extras se pagan 50% más o 100%.';
-  if (dia.extra === 0 && dia.recargo !== 0) return 'Falta cuánto tiempo extra hiciste.';
   if (esPagado(dia)) {
     if (!Number.isInteger(dia.pagado) || dia.pagado <= 0) return 'Revisá cuánto te pagaron.';
-    if (deducePorcentaje && dia.extra === 0) return 'Falta cuánto tiempo extra hiciste.';
     const porHora = dia.pagado / ((minutosNormales(dia) + dia.extra) / 60);
     if (porHora < LIMITES.valorMin || porHora > LIMITES.valorMax) return `Revisá lo que te pagaron: daría $${Math.round(porHora).toLocaleString('es-AR')} por hora.`;
     if (!deducePorcentaje) return '';

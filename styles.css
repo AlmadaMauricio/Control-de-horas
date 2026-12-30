@@ -22,14 +22,7 @@ select { flex: 1; min-width: 0; height: 56px; padding: 0 12px; border: 2px solid
 .interruptor { display: flex; justify-content: space-between; align-items: center; min-height: 40px; font-weight: 600; }
 .interruptor input { width: 30px; height: 30px; accent-color: var(--verde); }
 #bloque-extras { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea); }
-.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.opciones label { position: relative; }
-.opciones input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; }
-.opciones span { display: grid; place-items: center; min-height: 56px; border: 2px solid var(--linea); border-radius: 12px; font-weight: 600; }
-.opciones input:checked + span { background: var(--ambar); border-color: var(--ambar); }
-.opciones input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
 .importe { display: block; margin: 0; }
-.importe + .importe, .importe + fieldset { margin-top: 16px; }
 .nota { background: #fcefcf; padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; }
 
 .importe small { display: block; font-weight: 400; color: var(--suave); }

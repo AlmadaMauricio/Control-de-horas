@@ -54,16 +54,9 @@
       </div>
 
       <div class="tarjeta">
-        <label class="importe" for="pagado"><span>Cuánto me pagaron ese día <small>opcional: si no lo ponés, se calcula el sueldo</small></span>
+        <label class="importe" for="pagado"><span>Cuánto me pagaron ese día <small id="pagado-ayuda"></small></span>
           <span class="caja"><i>$</i><input id="pagado" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0"></span>
         </label>
-        <fieldset id="campo-recargo">
-          <legend>¿Cómo se pagan las extras?</legend>
-          <div class="opciones">
-            <label><input type="radio" name="recargo" value="50"><span>50% más</span></label>
-            <label><input type="radio" name="recargo" value="100"><span>100% (doble)</span></label>
-          </div>
-        </fieldset>
       </div>
 
       <dl id="cuenta" class="cuenta" aria-live="polite" hidden></dl>
