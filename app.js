@@ -169,6 +169,13 @@ $('borrar').addEventListener('click', async () => {
   if (guardarDias(resto)) { $('editor').close(); avisar('Día borrado'); }
 });
 
+/* ---------- Excel del mes ---------- */
+$('descargar-excel').addEventListener('click', () => {
+  if (!Object.keys(datos.dias).some((f) => f.startsWith(mes))) { avisar('No hay días cargados en este mes.'); return; }
+  bajar(excelDelMes(datos.dias, mes, $('mes-texto').textContent), `horas-${mes}.xlsx`);
+  avisar('Excel descargado');
+});
+
 /* ---------- Copia de seguridad ---------- */
 function pintarCopia() {
   const dias = datos.primerCambio ? Math.floor((Date.now() - datos.primerCambio) / 86400000) : 0;
@@ -185,13 +192,16 @@ function archivoCopia() {
 }
 const copiaHecha = () => guardar({ ...datos, ultimaCopia: Date.now(), primerCambio: null });
 const hayDatos = () => Object.keys(datos.dias).length > 0 || (avisar('Todavía no hay días para copiar.'), false);
-function descargar() {
-  const archivo = archivoCopia();
+function bajar(archivo, nombre) {
   const a = crear('a');
   a.href = URL.createObjectURL(archivo);
-  a.download = archivo.name;
+  a.download = nombre;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function descargar() {
+  const archivo = archivoCopia();
+  bajar(archivo, archivo.name);
   copiaHecha();
   avisar('Copia descargada');
 }

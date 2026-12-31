@@ -1,6 +1,6 @@
 // Permite abrir la app sin internet. Con conexión, siempre usa la última versión publicada.
 const CACHE = 'control-horas';
-const ARCHIVOS = ['./', 'styles.css', 'calculos.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const ARCHIVOS = ['./', 'styles.css', 'calculos.js', 'excel.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

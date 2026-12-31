@@ -16,5 +16,6 @@ Se guardan en `localStorage`, en el navegador del celular. Se pierden si se borr
 
 - `index.html`, `styles.css`: la pantalla.
 - `calculos.js`: cuentas, validaciones y fechas.
+- `excel.js`: arma el .xlsx del mes, sin librerías.
 - `app.js`: calendario, guardado y copias.
 - `sw.js`, `manifest.webmanifest`, `icons/`: instalación y uso sin internet.

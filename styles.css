@@ -32,6 +32,7 @@ h1, h2 { font-size: 1.35rem; line-height: 1.2; }
 .total.finde { background: var(--naranja); margin-top: 4px; }
 .total b { font-size: 1.05rem; font-variant-numeric: tabular-nums; display: inline-block; min-width: 2.9em; text-align: right; }
 .mes { padding: 14px 8px 8px; margin-top: 18px; }
+.mes .secundario { margin-top: 10px; }
 .mes h2 { padding: 0 6px 4px; font-size: 1.15rem; }
 
 .copia { padding: 0 14px; }
