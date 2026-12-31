@@ -5,65 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1f5c57">
-  <title>Calculadora de horas</title>
+  <title>Control de horas</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <h1>Calculadora de horas</h1>
-    <form id="formulario" novalidate>
-      <div class="tarjeta">
-        <fieldset>
-          <legend>Ingreso</legend>
-          <div class="hora">
-            <select id="ingreso-h" aria-label="Hora de ingreso"></select><b>:</b>
-            <select id="ingreso-m" aria-label="Minutos de ingreso"></select>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Egreso <small>sin contar las extras</small></legend>
-          <div class="hora">
-            <select id="egreso-h" aria-label="Hora de egreso"></select><b>:</b>
-            <select id="egreso-m" aria-label="Minutos de egreso"></select>
-          </div>
-        </fieldset>
-      </div>
+    <header class="navegador">
+      <button type="button" id="mes-anterior" aria-label="Mes anterior">‹</button>
+      <h1 id="mes-texto"></h1>
+      <button type="button" id="mes-siguiente" aria-label="Mes siguiente">›</button>
+    </header>
 
-      <div class="tarjeta">
-        <label class="importe" for="valor"><span>Valor de la hora normal <small>si no lo sabés, dejalo vacío y poné abajo cuánto te pagaron</small></span>
-          <span class="caja"><i>$</i><input id="valor" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0"></span>
-        </label>
-      </div>
+    <button type="button" id="recordatorio" class="recordatorio" hidden></button>
 
-      <div class="tarjeta">
-        <label class="interruptor">
-          <span>Hice horas extras</span>
-          <input type="checkbox" id="hizo-extras">
-        </label>
-        <div id="bloque-extras" hidden>
-          <fieldset>
-            <legend>¿Cuánto tiempo?</legend>
-            <div class="hora">
-              <select id="extra-h" aria-label="Horas extras"></select><span>h</span>
-              <select id="extra-m" aria-label="Minutos extras"></select><span>min</span>
-            </div>
-          </fieldset>
-        </div>
-      </div>
+    <div class="dias-semana" aria-hidden="true">
+      <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><b>Sáb</b><b>Dom</b>
+    </div>
+    <div id="calendario"></div>
 
-      <div class="tarjeta">
-        <label class="importe" for="pagado"><span>Cuánto me pagaron ese día <small id="pagado-ayuda"></small></span>
-          <span class="caja"><i>$</i><input id="pagado" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0"></span>
-        </label>
-      </div>
+    <section class="mes">
+      <h2>Total del mes</h2>
+      <div id="total-mes"></div>
+    </section>
 
-      <dl id="cuenta" class="cuenta" aria-live="polite" hidden></dl>
-      <p id="nota" class="nota" role="status"></p>
-      <button class="secundario" type="reset">Limpiar</button>
-    </form>
+    <details class="copia" id="copia">
+      <summary>Copia de seguridad</summary>
+      <p>Las horas se guardan solo en este celular. Guardá una copia todas las semanas para no perderlas.</p>
+      <p id="ultima-copia"><b></b></p>
+      <button type="button" class="principal" id="enviar-copia">Enviar copia</button>
+      <button type="button" class="secundario" id="descargar-copia">Descargar en el celular</button>
+      <label class="secundario archivo">Recuperar una copia<input type="file" id="restaurar" accept=".txt,text/plain"></label>
+    </details>
   </main>
+
+  <!-- Carga de un día -->
+  <dialog id="editor" aria-labelledby="editor-fecha">
+    <form id="formulario" novalidate>
+      <h2 id="editor-fecha"></h2>
+      <fieldset>
+        <legend>Ingreso</legend>
+        <div class="hora">
+          <select id="ingreso-h" aria-label="Hora de ingreso"></select><b>:</b>
+          <select id="ingreso-m" aria-label="Minutos de ingreso"></select>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Egreso <small>sin contar las extras</small></legend>
+        <div class="hora">
+          <select id="egreso-h" aria-label="Hora de egreso"></select><b>:</b>
+          <select id="egreso-m" aria-label="Minutos de egreso"></select>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Extras <small>si no hiciste, dejalo en 0</small></legend>
+        <div class="hora">
+          <select id="extra-h" aria-label="Horas extras"></select><span>h</span>
+          <select id="extra-m" aria-label="Minutos extras"></select><span>min</span>
+        </div>
+      </fieldset>
+      <p id="mensaje" class="mensaje" role="status"></p>
+      <div class="botones">
+        <button type="button" class="secundario" id="cancelar">Cancelar</button>
+        <button type="submit" class="principal">Guardar</button>
+      </div>
+      <button type="button" class="borrar" id="borrar">Borrar este día</button>
+    </form>
+  </dialog>
+
+  <dialog id="pregunta" class="chico">
+    <p id="pregunta-texto"></p>
+    <form method="dialog" class="botones">
+      <button value="no" class="secundario">Cancelar</button>
+      <button value="si" class="principal" id="pregunta-si"></button>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status"></div>
 
   <script src="calculos.js"></script>
   <script src="app.js"></script>

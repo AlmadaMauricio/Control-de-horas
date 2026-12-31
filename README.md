@@ -1,18 +1,21 @@
 # Control de horas
 
-Calculadora web de horas trabajadas y horas extras. HTML, CSS y JavaScript, sin dependencias ni servidor. No guarda ningún dato.
+Calendario web para registrar ingreso, egreso y horas extras. Suma por separado lunes a viernes, y sábado y domingo, por semana y por mes. HTML, CSS y JavaScript, sin dependencias ni servidor.
 
-## Qué calcula
+## Reglas
 
-- Sin extras: el sueldo del día o, si se carga lo pagado, el valor de la hora.
-- Con extras, el valor de la hora y lo pagado: cuánto valen las horas normales, cuánto las extras y qué porcentaje más vale la hora extra.
-- Con extras y uno solo de los dos importes, el porcentaje no se puede deducir: se muestra cómo queda al 50% y al 100%.
+- El egreso es el fin del horario común; las extras se cargan aparte.
+- Si el egreso es menor que el ingreso, se entiende que terminó al día siguiente. Cuenta para el día en que entró.
+- El total de la semana va de lunes a domingo, aunque quede entre dos meses. El del mes suma solo los días de ese mes.
+- No se cargan días futuros.
 
-El egreso es el fin del horario normal; las extras se suman aparte.
+## Datos
+
+Se guardan en `localStorage`, en el navegador del celular. Se pierden si se borran los datos del sitio, por eso la app recuerda guardar una copia cada 7 días.
 
 ## Archivos
 
 - `index.html`, `styles.css`: la pantalla.
-- `calculos.js`: cuentas y validaciones.
-- `app.js`: lee los campos y muestra el resultado.
+- `calculos.js`: cuentas, validaciones y fechas.
+- `app.js`: calendario, guardado y copias.
 - `sw.js`, `manifest.webmanifest`, `icons/`: instalación y uso sin internet.
