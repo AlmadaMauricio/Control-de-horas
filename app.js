@@ -64,7 +64,6 @@ let mes = hoy().slice(0, 7);
 
 function pintar() {
   $('mes-texto').textContent = mayuscula(aFecha(mes + '-01').toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }).replace(' de ', ' '));
-  $('mes-siguiente').disabled = mes >= hoy().slice(0, 7);
   $('calendario').replaceChildren(...semanasDelMes(mes).map(pintarSemana));
   const delMes = Object.keys(datos.dias).filter((f) => f.startsWith(mes));
   $('total-mes').replaceChildren(...pintarTotales(sumar(datos.dias, delMes)));
