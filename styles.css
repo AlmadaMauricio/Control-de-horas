@@ -60,6 +60,7 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
 legend small { font-weight: 400; color: var(--suave); }
 .hora { display: flex; align-items: center; gap: 8px; }
 select { flex: 1; min-width: 0; height: 54px; padding: 0 12px; border: 2px solid var(--linea); border-radius: 12px; background: var(--papel); font-size: 1.35rem; font-weight: 600; }
+.trabajaste { min-height: 1.4em; margin-bottom: 14px; color: var(--verde); font-weight: 600; }
 .mensaje { min-height: 1.4em; margin-bottom: 14px; font-weight: 600; }
 .mensaje.error { color: var(--rojo); }
 

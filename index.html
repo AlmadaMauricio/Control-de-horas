@@ -46,21 +46,22 @@
     <form id="formulario" novalidate>
       <h2 id="editor-fecha"></h2>
       <fieldset>
-        <legend>Ingreso</legend>
+        <legend>¿A qué hora entraste?</legend>
         <div class="hora">
-          <select id="ingreso-h" aria-label="Hora de ingreso"></select><b>:</b>
-          <select id="ingreso-m" aria-label="Minutos de ingreso"></select>
+          <select id="ingreso-h" aria-label="Hora de entrada"></select><b>:</b>
+          <select id="ingreso-m" aria-label="Minutos de entrada"></select>
         </div>
       </fieldset>
       <fieldset>
-        <legend>Egreso <small>sin contar las extras</small></legend>
+        <legend>¿A qué hora saliste?</legend>
         <div class="hora">
-          <select id="egreso-h" aria-label="Hora de egreso"></select><b>:</b>
-          <select id="egreso-m" aria-label="Minutos de egreso"></select>
+          <select id="egreso-h" aria-label="Hora de salida"></select><b>:</b>
+          <select id="egreso-m" aria-label="Minutos de salida"></select>
         </div>
       </fieldset>
+      <p id="trabajaste" class="trabajaste"></p>
       <fieldset>
-        <legend>Extras <small>si no hiciste, dejalo en 0</small></legend>
+        <legend>De esas horas, ¿cuántas fueron extras?</legend>
         <div class="hora">
           <select id="extra-h" aria-label="Horas extras"></select><span>h</span>
           <select id="extra-m" aria-label="Minutos extras"></select><span>min</span>

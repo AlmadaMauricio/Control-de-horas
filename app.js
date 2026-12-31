@@ -85,7 +85,7 @@ function pintarDia(f) {
   b.classList.toggle('cargado', !!dia);
   b.classList.toggle('hoy', f === hoy());
   b.classList.toggle('otro-mes', !f.startsWith(mes));
-  if (dia) b.append(crear('small', '', horas(minutosComunes(dia) + dia.extra)));
+  if (dia) b.append(crear('small', '', horas(minutosTotales(dia))));
   b.setAttribute('aria-label', fechaLarga(f) + (dia ? ', cargado' : ', sin cargar'));
   b.addEventListener('click', () => abrirDia(f));
   return b;
@@ -144,11 +144,14 @@ function abrirDia(f) {
 }
 function mostrarCuenta() {
   const dia = leerFormulario();
-  const bien = !validarDia(dia);
-  $('mensaje').classList.remove('error');
-  $('mensaje').textContent = bien
-    ? `Comunes ${horas(minutosComunes(dia))} · Extras ${horas(dia.extra)}` + (dia.ingreso !== null && dia.egreso < dia.ingreso ? '. Termina al día siguiente.' : '')
+  const conHorario = !validarDia({ ...dia, extra: 0 });
+  $('trabajaste').textContent = conHorario
+    ? `Trabajaste ${horas(minutosTotales(dia))} horas en total` + (dia.egreso < dia.ingreso ? ', hasta el día siguiente' : '')
     : '';
+  // Las extras de más se avisan en el momento; lo que falta, recién al guardar.
+  const error = conHorario ? validarDia(dia) : '';
+  $('mensaje').classList.toggle('error', !!error);
+  $('mensaje').textContent = error || (conHorario ? `Comunes ${horas(minutosComunes(dia))} + Extras ${horas(dia.extra)}` : '');
 }
 $('formulario').addEventListener('input', mostrarCuenta);
 $('formulario').addEventListener('submit', (e) => {

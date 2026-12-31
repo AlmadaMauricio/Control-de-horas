@@ -1,24 +1,25 @@
 // Reglas: funciones puras, sin pantalla ni guardado.
 // Las horas se manejan en minutos desde las 00:00 (8:30 = 510).
-// Un día es { ingreso, egreso, extra }. Si solo hizo extras, ingreso y egreso son null.
+// Un día es { ingreso, egreso, extra }. El egreso es la hora en que se fue:
+// las extras están dentro de ese horario y las comunes son el resto.
 
-const COMUNES_MAX = 14 * 60; // más que esto se considera un error de carga
-const EXTRAS_MAX = 14 * 60;
+const JORNADA_MAX = 16 * 60; // más que esto se considera un error de carga
 
-// Si el egreso es menor que el ingreso, terminó al día siguiente.
-function minutosComunes(dia) {
-  return dia.ingreso === null ? 0 : (dia.egreso - dia.ingreso + 1440) % 1440;
+// Tiempo entre que entró y salió. Si el egreso es menor, terminó al día siguiente.
+function minutosTotales(dia) {
+  // Días cargados con una versión anterior, que permitía anotar solo extras.
+  if (dia.ingreso === null) return dia.extra;
+  return (dia.egreso - dia.ingreso + 1440) % 1440;
 }
+const minutosComunes = (dia) => Math.max(0, minutosTotales(dia) - dia.extra);
 
 // Devuelve el mensaje de error, o '' si el día está bien.
 function validarDia(dia) {
-  const minuto = (n) => Number.isInteger(n) && n >= 0 && n < 1440;
-  if (!Number.isInteger(dia.extra) || dia.extra < 0 || dia.extra > EXTRAS_MAX) return 'Revisá el tiempo de extras.';
-  if (dia.ingreso === null && dia.egreso === null) return dia.extra ? '' : 'Falta la hora de ingreso.';
-  if (!minuto(dia.ingreso)) return 'Falta la hora de ingreso.';
-  if (!minuto(dia.egreso)) return 'Falta la hora de egreso.';
-  if (dia.ingreso === dia.egreso) return 'El ingreso y el egreso son iguales.';
-  if (minutosComunes(dia) > COMUNES_MAX) return 'Son más de 14 horas seguidas. Revisá el ingreso y el egreso.';
+  if (dia.ingreso === null) return 'Falta la hora en que entraste.';
+  if (dia.egreso === null) return 'Falta la hora en que saliste.';
+  if (dia.ingreso === dia.egreso) return 'La entrada y la salida son iguales.';
+  if (minutosTotales(dia) > JORNADA_MAX) return `Serían ${Math.floor(minutosTotales(dia) / 60)} horas de trabajo. Revisá la entrada y la salida.`;
+  if (dia.extra > minutosTotales(dia)) return 'Las extras no pueden ser más que las horas que trabajaste.';
   return '';
 }
 
@@ -68,7 +69,11 @@ function leerCopia(texto) {
   const dias = {};
   for (const [fecha, d] of Object.entries(c.dias)) {
     const dia = { ingreso: d.ingreso, egreso: d.egreso, extra: d.extra };
-    if (!esFechaValida(fecha) || validarDia(dia)) throw new Error('día inválido');
+    // Se aceptan también los días de versiones anteriores: solo se controla que los datos tengan sentido.
+    const minuto = (n) => Number.isInteger(n) && n >= 0 && n < 1440;
+    const horario = minuto(dia.ingreso) && minuto(dia.egreso);
+    const soloExtras = dia.ingreso === null && dia.egreso === null && dia.extra > 0;
+    if (!esFechaValida(fecha) || !minuto(dia.extra) || !(horario || soloExtras)) throw new Error('día inválido');
     dias[fecha] = dia;
   }
   return dias;

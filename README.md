@@ -4,7 +4,7 @@ Calendario web para registrar ingreso, egreso y horas extras. Suma por separado 
 
 ## Reglas
 
-- El egreso es el fin del horario común; las extras se cargan aparte.
+- El egreso es la hora en que se fue. Las extras están dentro de ese horario: comunes = (egreso − ingreso) − extras.
 - Si el egreso es menor que el ingreso, se entiende que terminó al día siguiente. Cuenta para el día en que entró.
 - El total de la semana va de lunes a domingo, aunque quede entre dos meses. El del mes suma solo los días de ese mes.
 
