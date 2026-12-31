@@ -7,7 +7,6 @@ Calendario web para registrar ingreso, egreso y horas extras. Suma por separado 
 - El egreso es el fin del horario común; las extras se cargan aparte.
 - Si el egreso es menor que el ingreso, se entiende que terminó al día siguiente. Cuenta para el día en que entró.
 - El total de la semana va de lunes a domingo, aunque quede entre dos meses. El del mes suma solo los días de ese mes.
-- No se cargan días futuros.
 
 ## Datos
 

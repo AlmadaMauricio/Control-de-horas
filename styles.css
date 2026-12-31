@@ -27,7 +27,6 @@ h1, h2 { font-size: 1.35rem; line-height: 1.2; }
 .dia.finde.cargado { background: var(--ambar); color: var(--tinta); }
 .dia.hoy { border-color: var(--tinta); }
 .dia.otro-mes { opacity: .55; }
-.dia:disabled { opacity: .3; }
 
 .total { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 7px 10px; margin-top: 6px; border-radius: 8px; background: var(--celeste); font-size: .85rem; }
 .total.finde { background: var(--naranja); margin-top: 4px; }

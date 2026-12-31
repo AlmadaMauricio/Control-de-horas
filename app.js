@@ -81,7 +81,6 @@ function pintarDia(f) {
   const dia = datos.dias[f];
   const b = crear('button', 'dia', Number(f.slice(8)));
   b.type = 'button';
-  b.disabled = f > hoy();
   b.classList.toggle('finde', esFinde(f));
   b.classList.toggle('cargado', !!dia);
   b.classList.toggle('hoy', f === hoy());
